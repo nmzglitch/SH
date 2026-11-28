@@ -1,0 +1,50 @@
+import cv2
+
+
+class Calibration:
+
+    MARKER_SIZE_CM = 10.0
+
+    def calculate_scale(
+        self,
+        image
+    ):
+
+        aruco = cv2.aruco
+
+        dictionary = (
+            aruco.getPredefinedDictionary(
+                aruco.DICT_4X4_50
+            )
+        )
+
+        detector = (
+            aruco.ArucoDetector(
+                dictionary
+            )
+        )
+
+        corners, ids, _ = (
+            detector.detectMarkers(
+                image
+            )
+        )
+
+        if ids is None:
+            raise ValueError(
+                "ArUco marker not found"
+            )
+
+        marker = corners[0][0]
+
+        side_px = cv2.norm(
+            marker[0],
+            marker[1]
+        )
+
+        cm_per_pixel = (
+            self.MARKER_SIZE_CM /
+            side_px
+        )
+
+        return cm_per_pixel
