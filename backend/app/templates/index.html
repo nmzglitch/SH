@@ -1,56 +1,79 @@
-<div class="container">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <h1>📏 SmartHeight</h1>
+    <title>SmartHeight</title>
 
-    <div class="upload-area">
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+</head>
+<body>
 
-        <h3>Загрузите фотографию</h3>
+    <div class="container">
 
-        <input
-            type="file"
-            id="imageInput"
-            accept="image/*"
-        >
+        <h1>📏 SmartHeight</h1>
 
-        <br>
+        <div class="upload-area">
 
-        <button id="uploadBtn">
-            Измерить рост
-        </button>
+            <h3>Загрузите фотографию</h3>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+            >
+
+            <br><br>
+
+            <button id="uploadBtn">
+                Измерить рост
+            </button>
+
+        </div>
+
+        <div class="preview">
+
+            <img
+                id="previewImage"
+                style="display:none; max-width:400px;"
+                alt="Фото"
+            >
+
+        </div>
+
+        <div id="result"></div>
+
+        <div class="history">
+
+            <h2>
+                История измерений
+            </h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Рост (см)</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 
-    <div class="preview">
-        <img
-            id="previewImage"
-            style="display:none"
-        >
-    </div>
+    <script src="/static/js/app.js"></script>
 
-    <div id="result"></div>
-
-    <div class="history">
-
-        <h2>
-            История измерений
-        </h2>
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Рост (см)</th>
-                    <th>Дата</th>
-                </tr>
-            </thead>
-
-            <tbody id="historyTable">
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
+</body>
+</html>

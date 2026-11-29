@@ -5,6 +5,10 @@ from fastapi.staticfiles import StaticFiles
 
 from api.routes import router
 
+from database.database import init_db
+
+init_db()
+
 app = FastAPI()
 
 BASE_DIR = Path(__file__).resolve().parent

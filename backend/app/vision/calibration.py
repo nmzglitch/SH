@@ -3,7 +3,7 @@ import cv2
 
 class Calibration:
 
-    MARKER_SIZE_CM = 10.0
+    MARKER_SIZE_CM = 5.0
 
     def calculate_scale(
         self,

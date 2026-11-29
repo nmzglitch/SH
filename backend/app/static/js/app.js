@@ -1,3 +1,5 @@
+console.log("APP JS LOADED");
+
 const uploadBtn =
 document.getElementById("uploadBtn");
 

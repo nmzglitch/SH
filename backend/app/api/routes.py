@@ -38,13 +38,8 @@ templates = Jinja2Templates(
 )
 
 
-@router.get(
-    "/",
-    response_class=HTMLResponse
-)
-@router.get("/")
+@router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-
     return templates.TemplateResponse(
         request=request,
         name="index.html"
