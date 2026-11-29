@@ -1,8 +1,19 @@
+from pathlib import Path
+
 from fastapi import (
     APIRouter,
-    UploadFile,
     File,
-    HTTPException
+    HTTPException,
+    Request,
+    UploadFile
+)
+
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+
+from database.database import (
+    get_history,
+    save_measurement
 )
 
 from services.measurement_service import (
@@ -14,15 +25,48 @@ router = APIRouter()
 service = MeasurementService()
 
 
+TEMPLATES_DIR = (
+    Path(__file__)
+    .resolve()
+    .parent
+    .parent
+    / "templates"
+)
+
+templates = Jinja2Templates(
+    directory=str(TEMPLATES_DIR)
+)
+
+
+@router.get(
+    "/",
+    response_class=HTMLResponse
+)
+@router.get("/")
+async def home(request: Request):
+
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html"
+    )
+
+
 @router.get("/api/health")
 def health():
+
     return {
         "status": "ok"
     }
 
 
+@router.get("/api/history")
+def history():
+
+    return get_history()
+
+
 @router.post("/api/measure")
-async def measure(
+async def measure_height(
     image: UploadFile = File(...)
 ):
 
@@ -32,6 +76,7 @@ async def measure(
             "image/jpeg",
             "image/png"
         ]:
+
             raise HTTPException(
                 status_code=415,
                 detail="Unsupported image format"
@@ -39,8 +84,19 @@ async def measure(
 
         image_bytes = await image.read()
 
+        if not image_bytes:
+
+            raise HTTPException(
+                status_code=400,
+                detail="Empty file"
+            )
+
         result = service.measure(
             image_bytes
+        )
+
+        save_measurement(
+            result["height_cm"]
         )
 
         return {
@@ -52,5 +108,12 @@ async def measure(
 
         raise HTTPException(
             status_code=422,
+            detail=str(e)
+        )
+
+    except Exception as e:
+
+        raise HTTPException(
+            status_code=500,
             detail=str(e)
         )

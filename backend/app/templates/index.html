@@ -1,0 +1,56 @@
+<div class="container">
+
+    <h1>📏 SmartHeight</h1>
+
+    <div class="upload-area">
+
+        <h3>Загрузите фотографию</h3>
+
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/*"
+        >
+
+        <br>
+
+        <button id="uploadBtn">
+            Измерить рост
+        </button>
+
+    </div>
+
+    <div class="preview">
+        <img
+            id="previewImage"
+            style="display:none"
+        >
+    </div>
+
+    <div id="result"></div>
+
+    <div class="history">
+
+        <h2>
+            История измерений
+        </h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Рост (см)</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
