@@ -3,15 +3,15 @@ import numpy as np
 
 from ultralytics import YOLO
 
-from vision.pose_detector import (
+from app.vision.pose_detector import (
     PoseDetector
 )
 
-from vision.calibration import (
+from app.vision.calibration import (
     Calibration
 )
 
-from vision.height_estimator import (
+from app.vision.height_estimator import (
     HeightEstimator
 )
 

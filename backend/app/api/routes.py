@@ -11,12 +11,12 @@ from fastapi import (
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from database.database import (
+from app.database.database import (
     get_history,
     save_measurement
 )
 
-from services.measurement_service import (
+from app.services.measurement_service import (
     MeasurementService
 )
 
