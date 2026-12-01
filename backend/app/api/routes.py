@@ -24,7 +24,6 @@ router = APIRouter()
 
 service = MeasurementService()
 
-
 TEMPLATES_DIR = (
     Path(__file__)
     .resolve()
@@ -48,7 +47,6 @@ async def home(request: Request):
 
 @router.get("/api/health")
 def health():
-
     return {
         "status": "ok"
     }
@@ -56,7 +54,6 @@ def health():
 
 @router.get("/api/history")
 def history():
-
     return get_history()
 
 
@@ -64,14 +61,12 @@ def history():
 async def measure_height(
     image: UploadFile = File(...)
 ):
-
     try:
 
         if image.content_type not in [
             "image/jpeg",
             "image/png"
         ]:
-
             raise HTTPException(
                 status_code=415,
                 detail="Unsupported image format"
@@ -80,7 +75,6 @@ async def measure_height(
         image_bytes = await image.read()
 
         if not image_bytes:
-
             raise HTTPException(
                 status_code=400,
                 detail="Empty file"
@@ -100,14 +94,12 @@ async def measure_height(
         }
 
     except ValueError as e:
-
         raise HTTPException(
             status_code=422,
             detail=str(e)
         )
 
     except Exception as e:
-
         raise HTTPException(
             status_code=500,
             detail=str(e)
