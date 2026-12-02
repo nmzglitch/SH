@@ -37,8 +37,18 @@ templates = Jinja2Templates(
 )
 
 
+# Главная страница проекта
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="home.html"
+    )
+
+
+# Страница измерения роста
+@router.get("/measure", response_class=HTMLResponse)
+async def measure_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="index.html"

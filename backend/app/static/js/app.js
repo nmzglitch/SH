@@ -1,105 +1,48 @@
-console.log("APP JS LOADED");
+const resultCard = document.getElementById("resultCard");
+const heightValue = document.getElementById("heightValue");
+const loader = document.getElementById("loader");
 
-const uploadBtn =
-document.getElementById("uploadBtn");
+async function measureHeight() {
 
-const imageInput =
-document.getElementById("imageInput");
+    const file =
+        document.getElementById("imageInput").files[0];
 
-const previewImage =
-document.getElementById("previewImage");
-
-const resultDiv =
-document.getElementById("result");
-
-imageInput.addEventListener(
-    "change",
-    () => {
-
-        const file =
-        imageInput.files[0];
-
-        if (!file) return;
-
-        previewImage.src =
-        URL.createObjectURL(file);
-
-        previewImage.style.display =
-        "block";
+    if (!file) {
+        alert("Выберите изображение");
+        return;
     }
-);
 
-uploadBtn.addEventListener(
-    "click",
-    async () => {
+    loader.style.display = "block";
 
-        const file =
-        imageInput.files[0];
+    const formData = new FormData();
 
-        if (!file) {
+    formData.append("image", file);
 
-            alert(
-                "Выберите фотографию"
-            );
+    try {
 
-            return;
-        }
-
-        const formData =
-        new FormData();
-
-        formData.append(
-            "image",
-            file
+        const response = await fetch(
+            "/api/measure",
+            {
+                method: "POST",
+                body: formData
+            }
         );
 
-        try {
+        const data = await response.json();
 
-            const response =
-            await fetch(
-                "/api/measure",
-                {
-                    method: "POST",
-                    body: formData
-                }
-            );
+        loader.style.display = "none";
 
-            const data =
-            await response.json();
+        resultCard.style.display = "block";
 
-            if (!response.ok) {
+        heightValue.textContent =
+            data.height_cm + " см";
 
-                resultDiv.innerHTML =
-                `
-                <div class="error">
-                    ${data.detail}
-                </div>
-                `;
+        loadHistory();
 
-                return;
-            }
+    } catch (error) {
 
-            resultDiv.innerHTML =
-            `
-            <div class="result-card">
-                <h2>Результат</h2>
+        loader.style.display = "none";
 
-                <p class="result-value">
-                    ${data.height_cm} см
-                </p>
-            </div>
-            `;
-
-        } catch (error) {
-
-            console.error(error);
-
-            resultDiv.innerHTML =
-            `
-            <div class="error">
-                Ошибка соединения с сервером
-            </div>
-            `;
-        }
+        alert("Ошибка");
     }
-);
+}

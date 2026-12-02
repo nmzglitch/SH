@@ -2,78 +2,103 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>SmartHeight</title>
 
-    <link
-        rel="stylesheet"
-        href="/static/css/style.css"
-    >
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>📏 SmartHeight</h1>
+    <a href="/" class="back-btn">
+        ← На главную
+    </a>
 
-        <div class="upload-area">
+    <div class="header">
 
-            <h3>Загрузите фотографию</h3>
-
-            <input
-                type="file"
-                id="imageInput"
-                accept="image/*"
-            >
-
-            <br><br>
-
-            <button id="uploadBtn">
-                Измерить рост
-            </button>
-
+        <div class="logo">
+            📏
         </div>
 
-        <div class="preview">
-
-            <img
-                id="previewImage"
-                style="display:none; max-width:400px;"
-                alt="Фото"
-            >
-
-        </div>
-
-        <div id="result"></div>
-
-        <div class="history">
-
-            <h2>
-                История измерений
-            </h2>
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Рост (см)</th>
-                        <th>Дата</th>
-                    </tr>
-                </thead>
-
-                <tbody id="historyTable">
-
-                </tbody>
-
-            </table>
-
+        <div class="title">
+            <h1>SmartHeight</h1>
+            <p>
+                Определение роста человека по фотографии
+                с использованием AI
+            </p>
         </div>
 
     </div>
 
-    <script src="/static/js/app.js"></script>
+    <div class="upload-card">
+
+        <h2>Загрузить фотографию</h2>
+
+        <input
+            type="file"
+            id="imageInput"
+            class="file-input"
+            accept="image/*"
+        >
+
+        <button
+            class="btn"
+            onclick="measureHeight()"
+        >
+            Измерить рост
+        </button>
+
+        <div id="loader" class="loader">
+            Выполняется анализ изображения...
+        </div>
+
+    </div>
+
+    <div
+        id="resultCard"
+        class="result-card"
+    >
+
+        <h2>Результат</h2>
+
+        <div
+            id="heightValue"
+            class="result-value"
+        >
+            0 см
+        </div>
+
+        <div class="result-text">
+            Оценённый рост человека
+        </div>
+
+    </div>
+
+    <div class="history-card">
+
+        <h2>История измерений</h2>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Рост (см)</th>
+                <th>Дата</th>
+            </tr>
+            </thead>
+
+            <tbody id="historyBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="/static/js/app.js"></script>
 
 </body>
 </html>
