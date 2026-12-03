@@ -6,7 +6,13 @@
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #f4f7fb;
+
+    background: linear-gradient(
+        180deg,
+        #f8fafc,
+        #eef4ff
+    );
+
     color: #1f2937;
 }
 
@@ -18,8 +24,11 @@ body {
 
 .header {
     background: white;
+
     border-radius: 20px;
+
     padding: 30px;
+
     box-shadow: 0 10px 25px rgba(0,0,0,0.08);
 
     display: flex;
@@ -42,9 +51,15 @@ body {
     font-size: 18px;
 }
 
+/* Карточки */
+
 .upload-card,
 .result-card,
-.history-card {
+.history-card,
+.info-card,
+.technology-card,
+.tips-card {
+
     margin-top: 30px;
 
     background: white;
@@ -54,36 +69,74 @@ body {
     padding: 30px;
 
     box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+    transition: 0.3s;
+}
+
+.upload-card:hover,
+.result-card:hover,
+.history-card:hover,
+.info-card:hover,
+.technology-card:hover,
+.tips-card:hover {
+    transform: translateY(-3px);
 }
 
 .upload-card h2,
-.history-card h2 {
+.history-card h2,
+.info-card h2,
+.technology-card h2,
+.tips-card h2 {
     margin-bottom: 20px;
-    color: #111827;
+    color: #2563eb;
 }
+
+/* Загрузка файла */
 
 .file-input {
     width: 100%;
+
     padding: 15px;
+
     border: 2px dashed #2563eb;
+
     border-radius: 12px;
+
     margin-bottom: 20px;
 }
 
+/* Кнопка */
+
 .btn {
-    background: #2563eb;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
     color: white;
+
     border: none;
+
     padding: 15px 30px;
-    border-radius: 10px;
+
+    border-radius: 12px;
+
     cursor: pointer;
+
     font-size: 16px;
+
+    font-weight: 600;
+
     transition: .3s;
 }
 
 .btn:hover {
-    background: #1d4ed8;
+    transform: scale(1.03);
 }
+
+/* Результат */
 
 .result-card {
     display: none;
@@ -91,45 +144,41 @@ body {
 
 .result-value {
     text-align: center;
+
     font-size: 50px;
+
     color: #10b981;
+
     font-weight: bold;
+
+    text-shadow:
+        0 0 20px rgba(16,185,129,.25);
 }
 
 .result-text {
     text-align: center;
+
     margin-top: 10px;
+
     color: #6b7280;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-table th {
-    background: #2563eb;
-    color: white;
-    padding: 14px;
-}
-
-table td {
-    padding: 12px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-table tr:hover {
-    background: #f9fafb;
-}
+/* Loader */
 
 .loader {
     display: none;
+
     margin-top: 15px;
+
     color: #2563eb;
+
     font-weight: bold;
 }
 
+/* Кнопка назад */
+
 .back-btn {
+
     display: inline-block;
 
     margin-bottom: 20px;
@@ -143,8 +192,156 @@ table tr:hover {
     padding: 10px 20px;
 
     border-radius: 8px;
+
+    transition: .3s;
 }
 
 .back-btn:hover {
     background: #1f2937;
+}
+
+/* Статистика */
+
+.stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    margin-top: 25px;
+}
+
+.stat {
+
+    background: #eff6ff;
+
+    border-radius: 12px;
+
+    padding: 15px 25px;
+
+    min-width: 120px;
+
+    text-align: center;
+}
+
+.stat h3 {
+
+    color: #2563eb;
+
+    font-size: 22px;
+
+    margin-bottom: 5px;
+}
+
+.stat p {
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+/* Инструкция */
+
+.info-card ol {
+
+    margin-left: 25px;
+
+    line-height: 2;
+}
+
+/* Советы */
+
+.tips-card ul {
+
+    margin-left: 25px;
+
+    line-height: 2;
+}
+
+/* Технологии */
+
+.tech-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;
+}
+
+.tech-item {
+
+    background: #eff6ff;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    transition: .3s;
+}
+
+.tech-item:hover {
+    transform: translateY(-6px);
+}
+
+.tech-item p {
+
+    margin-top: 10px;
+
+    color: #6b7280;
+}
+
+/* Таблица */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+table th {
+
+    background: #2563eb;
+
+    color: white;
+
+    padding: 14px;
+}
+
+table td {
+
+    padding: 12px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+table tr:hover {
+    background: #f9fafb;
+}
+
+/* Адаптивность */
+
+@media(max-width:768px){
+
+    .header {
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .title h1 {
+        font-size: 36px;
+    }
+
+    .result-value {
+        font-size: 40px;
+    }
+
+    .stats {
+        justify-content: center;
+    }
 }

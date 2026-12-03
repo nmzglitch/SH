@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <title>SmartHeight</title>
 
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -21,11 +23,33 @@
         </div>
 
         <div class="title">
+
             <h1>SmartHeight</h1>
+
             <p>
                 Определение роста человека по фотографии
                 с использованием AI
             </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h3>YOLO</h3>
+                    <p>Detection</p>
+                </div>
+
+                <div class="stat">
+                    <h3>MediaPipe</h3>
+                    <p>Pose</p>
+                </div>
+
+                <div class="stat">
+                    <h3>FastAPI</h3>
+                    <p>Backend</p>
+                </div>
+
+            </div>
+
         </div>
 
     </div>
@@ -54,6 +78,20 @@
 
     </div>
 
+    <div class="info-card">
+
+        <h2>Как пользоваться системой?</h2>
+
+        <ol>
+            <li>Выберите фотографию человека.</li>
+            <li>Убедитесь, что человек виден полностью.</li>
+            <li>Нажмите «Измерить рост».</li>
+            <li>Дождитесь завершения обработки.</li>
+            <li>Получите результат измерения.</li>
+        </ol>
+
+    </div>
+
     <div
         id="resultCard"
         class="result-card"
@@ -74,6 +112,58 @@
 
     </div>
 
+    <div class="technology-card">
+
+        <h2>Используемые технологии</h2>
+
+        <div class="tech-grid">
+
+            <div class="tech-item">
+                🤖 YOLO
+                <p>Обнаружение человека на изображении.</p>
+            </div>
+
+            <div class="tech-item">
+                🦴 MediaPipe
+                <p>Поиск ключевых точек тела.</p>
+            </div>
+
+            <div class="tech-item">
+                📷 OpenCV
+                <p>Обработка фотографии и анализ изображения.</p>
+            </div>
+
+            <div class="tech-item">
+                ⚡ FastAPI
+                <p>Работа серверной части приложения.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="tips-card">
+
+        <h2>Советы для точного измерения</h2>
+
+        <ul>
+
+            <li>Используйте качественные фотографии.</li>
+
+            <li>Человек должен быть виден полностью.</li>
+
+            <li>Не обрезайте голову и ноги на снимке.</li>
+
+            <li>Делайте снимок без сильного наклона камеры.</li>
+
+            <li>Используйте хорошее освещение.</li>
+
+            <li>Для максимальной точности применяйте ArUco Marker.</li>
+
+        </ul>
+
+    </div>
+
     <div class="history-card">
 
         <h2>История измерений</h2>
@@ -81,11 +171,11 @@
         <table>
 
             <thead>
-            <tr>
-                <th>ID</th>
-                <th>Рост (см)</th>
-                <th>Дата</th>
-            </tr>
+                <tr>
+                    <th>ID</th>
+                    <th>Рост (см)</th>
+                    <th>Дата</th>
+                </tr>
             </thead>
 
             <tbody id="historyBody">
@@ -101,4 +191,5 @@
 <script src="/static/js/app.js"></script>
 
 </body>
+
 </html>
