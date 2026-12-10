@@ -1,36 +1,41 @@
-import mediapipe as mp
-
-
 class HeightEstimator:
 
-    def validate_landmarks(
+    CM_PER_PIXEL = 0.25
+
+    def __init__(self):
+        pass
+
+    def estimate_height(
         self,
-        landmarks
+        landmarks,
+        image_height
     ):
 
-        nose = landmarks[
-            mp.solutions.pose.PoseLandmark.NOSE
-        ]
+        head_y = min(
+            landmarks[0].y * image_height,
+            landmarks[2].y * image_height,
+            landmarks[5].y * image_height,
+            landmarks[7].y * image_height,
+            landmarks[8].y * image_height
+        )
 
-        left_foot = landmarks[
-            mp.solutions.pose.PoseLandmark.LEFT_FOOT_INDEX
-        ]
+        foot_y = max(
+            landmarks[29].y * image_height,
+            landmarks[30].y * image_height,
+            landmarks[31].y * image_height,
+            landmarks[32].y * image_height
+        )
 
-        right_foot = landmarks[
-            mp.solutions.pose.PoseLandmark.RIGHT_FOOT_INDEX
-        ]
+        height_pixels = abs(
+            foot_y - head_y
+        )
 
-        if nose.visibility < 0.5:
-            raise ValueError(
-                "Head not visible"
-            )
+        height_cm = (
+            height_pixels *
+            self.CM_PER_PIXEL
+        )
 
-        if (
-            left_foot.visibility < 0.5
-            or right_foot.visibility < 0.5
-        ):
-            raise ValueError(
-                "Feet not visible"
-            )
-
-        return True
+        return (
+            round(height_cm, 1),
+            int(height_pixels)
+        )

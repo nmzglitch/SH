@@ -10,27 +10,26 @@ class Calibration:
         image
     ):
 
+        print("Searching ArUco marker...")
+
         aruco = cv2.aruco
 
-        dictionary = (
-            aruco.getPredefinedDictionary(
-                aruco.DICT_5X5_250
-            )
+        dictionary = aruco.getPredefinedDictionary(
+            aruco.DICT_5X5_250
         )
 
-        detector = (
-            aruco.ArucoDetector(
-                dictionary
-            )
+        detector = aruco.ArucoDetector(
+            dictionary
         )
 
-        corners, ids, _ = (
-            detector.detectMarkers(
-                image
-            )
+        corners, ids, _ = detector.detectMarkers(
+            image
         )
+
+        print("Detected IDs:", ids)
 
         if ids is None:
+            print("ERROR: ArUco marker not found")
             raise ValueError(
                 "ArUco marker not found"
             )
@@ -46,5 +45,7 @@ class Calibration:
             self.MARKER_SIZE_CM /
             side_px
         )
+
+        print("Scale =", cm_per_pixel)
 
         return cm_per_pixel

@@ -3,17 +3,8 @@ import numpy as np
 
 from ultralytics import YOLO
 
-from app.vision.pose_detector import (
-    PoseDetector
-)
-
-from app.vision.calibration import (
-    Calibration
-)
-
-from app.vision.height_estimator import (
-    HeightEstimator
-)
+from app.vision.pose_detector import PoseDetector
+from app.vision.height_estimator import HeightEstimator
 
 
 class MeasurementService:
@@ -24,22 +15,17 @@ class MeasurementService:
             "yolov8n.pt"
         )
 
-        self.pose_detector = (
-            PoseDetector()
-        )
+        self.pose_detector = PoseDetector()
 
-        self.calibration = (
-            Calibration()
-        )
-
-        self.estimator = (
-            HeightEstimator()
-        )
+        self.estimator = HeightEstimator()
 
     def measure(
         self,
-        image_bytes
+        image_bytes,
+        known_height_cm
     ):
+
+        print("=== START MEASUREMENT ===")
 
         image_array = np.frombuffer(
             image_bytes,
@@ -56,21 +42,17 @@ class MeasurementService:
                 "Corrupted image"
             )
 
-        cm_per_pixel = (
-            self.calibration
-            .calculate_scale(image)
-        )
-
         result = self.model(
             image
         )[0]
 
-        person_box = None
-        best_area = 0
+        persons = []
 
         for box in result.boxes:
 
-            cls = int(box.cls[0])
+            cls = int(
+                box.cls[0]
+            )
 
             if cls != 0:
                 continue
@@ -81,59 +63,100 @@ class MeasurementService:
             )
 
             area = (
-                x2 - x1
-            ) * (
-                y2 - y1
+                (x2 - x1)
+                *
+                (y2 - y1)
             )
 
-            if area > best_area:
+            persons.append({
+                "area": area,
+                "x1": x1,
+                "y1": y1,
+                "x2": x2,
+                "y2": y2
+            })
 
-                best_area = area
-
-                person_box = (
-                    x1,
-                    y1,
-                    x2,
-                    y2
-                )
-
-        if person_box is None:
+        if len(persons) < 2:
             raise ValueError(
-                "Person not found"
+                "На фото должно быть минимум 2 человека"
             )
 
-        x1, y1, x2, y2 = person_box
+        persons.sort(
+            key=lambda p: p["x1"]
+        )
 
-        crop = image[
-            y1:y2,
-            x1:x2
+        left_person = persons[0]
+        right_person = persons[1]
+
+        crop_left = image[
+            left_person["y1"]:left_person["y2"],
+            left_person["x1"]:left_person["x2"]
         ]
 
-        landmarks = (
-            self.pose_detector
-            .detect(crop)
+        left_landmarks = (
+            self.pose_detector.detect(
+                crop_left
+            )
         )
 
-        self.estimator.validate_landmarks(
-            landmarks
+        _, left_height_px = (
+            self.estimator.estimate_height(
+                left_landmarks,
+                crop_left.shape[0]
+            )
         )
 
-        # Рост по bbox YOLO
+        crop_right = image[
+            right_person["y1"]:right_person["y2"],
+            right_person["x1"]:right_person["x2"]
+        ]
 
-        height_px = y2 - y1
+        right_landmarks = (
+            self.pose_detector.detect(
+                crop_right
+            )
+        )
 
-        height_cm = (
-            height_px *
-            cm_per_pixel
+        _, right_height_px = (
+            self.estimator.estimate_height(
+                right_landmarks,
+                crop_right.shape[0]
+            )
+        )
+
+        estimated_height_cm = (
+            right_height_px *
+            known_height_cm
+        ) / left_height_px
+
+        estimated_height_cm = round(
+            estimated_height_cm,
+            1
+        )
+
+        print(
+            "Left height px:",
+            left_height_px
+        )
+
+        print(
+            "Right height px:",
+            right_height_px
+        )
+
+        print(
+            "Estimated height:",
+            estimated_height_cm
+        )
+
+        print(
+            "=== END MEASUREMENT ==="
         )
 
         return {
-            "height_cm":
-                round(height_cm, 1),
-
-            "height_pixels":
-                int(height_px),
-
-            "calibration_method":
-                "aruco_yolo"
+            "reference_height": known_height_cm,
+            "reference_pixels": left_height_px,
+            "target_pixels": right_height_px,
+            "height_cm": estimated_height_cm,
+            "estimated_height_cm": estimated_height_cm
         }

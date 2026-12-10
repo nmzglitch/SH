@@ -3,6 +3,7 @@ from pathlib import Path
 from fastapi import (
     APIRouter,
     File,
+    Form,
     HTTPException,
     Request,
     UploadFile
@@ -37,18 +38,18 @@ templates = Jinja2Templates(
 )
 
 
-# Главная страница проекта
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
+
     return templates.TemplateResponse(
         request=request,
         name="home.html"
     )
 
 
-# Страница измерения роста
 @router.get("/measure", response_class=HTMLResponse)
 async def measure_page(request: Request):
+
     return templates.TemplateResponse(
         request=request,
         name="index.html"
@@ -57,6 +58,7 @@ async def measure_page(request: Request):
 
 @router.get("/api/health")
 def health():
+
     return {
         "status": "ok"
     }
@@ -64,13 +66,16 @@ def health():
 
 @router.get("/api/history")
 def history():
+
     return get_history()
 
 
 @router.post("/api/measure")
 async def measure_height(
-    image: UploadFile = File(...)
+    image: UploadFile = File(...),
+    known_height_cm: float = Form(...)
 ):
+
     try:
 
         if image.content_type not in [
@@ -91,11 +96,12 @@ async def measure_height(
             )
 
         result = service.measure(
-            image_bytes
+            image_bytes,
+            known_height_cm
         )
 
         save_measurement(
-            result["height_cm"]
+            result["estimated_height_cm"]
         )
 
         return {
@@ -104,12 +110,18 @@ async def measure_height(
         }
 
     except ValueError as e:
+
         raise HTTPException(
             status_code=422,
             detail=str(e)
         )
 
     except Exception as e:
+
+        import traceback
+
+        traceback.print_exc()
+
         raise HTTPException(
             status_code=500,
             detail=str(e)

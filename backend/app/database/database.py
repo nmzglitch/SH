@@ -1,6 +1,7 @@
 import sqlite3
 from pathlib import Path
 
+
 DB_PATH = (
     Path(__file__)
     .resolve()
@@ -25,7 +26,7 @@ def init_db():
 
     cursor.execute(
         """
-        CREATE TABLE IF NOT EXISTS measurements(
+        CREATE TABLE IF NOT EXISTS measurements (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             height_cm REAL NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -37,9 +38,7 @@ def init_db():
     conn.close()
 
 
-def save_measurement(
-    height_cm
-):
+def save_measurement(height_cm):
 
     conn = get_connection()
 
@@ -47,8 +46,10 @@ def save_measurement(
 
     cursor.execute(
         """
-        INSERT INTO measurements(height_cm)
-        VALUES(?)
+        INSERT INTO measurements (
+            height_cm
+        )
+        VALUES (?)
         """,
         (height_cm,)
     )
